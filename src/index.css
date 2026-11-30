@@ -41,3 +41,16 @@ footer{background:#252525;color:#fff;padding:32px 0}.footer-inner{display:flex;a
  .hero{background:linear-gradient(155deg,#292929 0%,#242424 70%,#3a281f 100%)}
  .about-graphic{background:#292929}
 }
+
+/* Comunidade WhatsApp — chamada de lançamento */
+.community-band{background:linear-gradient(112deg,#242424 0%,#30302f 68%,#4a2b1d 100%);color:#fff;padding:48px 0;position:relative;overflow:hidden}
+.community-inner{display:grid;grid-template-columns:112px 1fr auto;gap:30px;align-items:center;position:relative}
+.community-symbol{width:92px;height:92px;border:2px solid #f36b21;border-radius:24px;display:grid;place-items:center;position:relative;transform:rotate(-5deg)}
+.community-symbol span{font:800 30px Manrope;color:#fff;letter-spacing:-2px}
+.community-symbol i{position:absolute;right:-11px;top:-12px;width:31px;height:31px;border-radius:50%;background:#f36b21;color:#fff;font-style:normal;font-size:23px;display:grid;place-items:center}
+.community-copy .section-kicker{color:#ff9a64}
+.community-copy h2{font:800 clamp(24px,3vw,34px)/1.12 Manrope;letter-spacing:-1px;margin:9px 0}
+.community-copy h2 em{font-style:normal;color:#ff8a4b}
+.community-copy p{font-size:13px;line-height:1.7;color:#d3cfcb;max-width:650px;margin:0}
+.community-status{border:1px solid #f36b21;color:#ffad82;padding:13px 16px;font-size:9px;font-weight:800;letter-spacing:1px;white-space:nowrap}
+@media(max-width:650px){.community-band{padding:38px 0}.community-inner{grid-template-columns:64px 1fr;gap:18px}.community-symbol{width:60px;height:60px;border-radius:17px}.community-symbol span{font-size:21px}.community-symbol i{width:24px;height:24px;font-size:18px}.community-copy h2{font-size:23px}.community-copy p{font-size:12px}.community-status{grid-column:2;justify-self:start;padding:10px 12px}}
