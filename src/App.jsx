@@ -80,6 +80,14 @@ export default function App() {
         <a className="video-panel" href="https://www.instagram.com/lucronagrafica/" target="_blank" rel="noreferrer"><div className="play-button">▶</div><span>REELS DO INSTAGRAM</span><strong>DICAS RÁPIDAS<br/>PARA SUA GRÁFICA</strong><small>VEJA MAIS NO INSTAGRAM ↗</small></a>
       </section>
 
+      <section className="community-band" id="comunidade">
+        <div className="container community-inner">
+          <div className="community-symbol"><span>LG</span><i>+</i></div>
+          <div className="community-copy"><span className="section-kicker">CRESÇA JUNTO COM A GENTE</span><h2>SUA GRÁFICA NÃO PRECISA<br/><em>CRESCER SOZINHA!</em></h2><p>Em breve, um espaço para trocar experiências, tirar dúvidas e compartilhar dicas, novidades e oportunidades do mercado gráfico.</p></div>
+          <span className="community-status">COMUNIDADE EM BREVE</span>
+        </div>
+      </section>
+
       <section className="free-band" id="gratuitos"><div className="container free-inner"><div><span className="section-kicker">CONTEÚDOS E MATERIAIS</span><h2>Conhecimento que<br/><em>faz diferença.</em></h2></div><p>Explore dicas, materiais gratuitos e conteúdos para desenvolver suas habilidades e melhorar o dia a dia da sua gráfica.</p><a className="orange-button" href="https://www.instagram.com/lucronagrafica/" target="_blank" rel="noreferrer">ACOMPANHE AS NOVIDADES ↗</a></div></section>
 
       <section className="container about-founder" id="sobre"><div className="founder-mark"><Brand/><span>CONHECIMENTO • PRÁTICA • RESULTADO</span></div><div className="founder-copy"><span className="section-kicker">SOBRE A LUCRO NA GRÁFICA</span><h2>Olá, seja bem-vindo!</h2><p>A Lucro na Gráfica é um projeto criado para compartilhar conhecimento com pessoas que desejam começar no ramo de gráfica rápida e com profissionais que já atuam no mercado.</p><p>Aqui reunimos produtos digitais, treinamentos e conteúdos sobre criação, impressão, papelaria personalizada, brindes e gestão de gráfica.</p><a className="product-link" href="https://www.instagram.com/lucronagrafica/" target="_blank" rel="noreferrer">ACOMPANHE NOSSO TRABALHO ↗</a></div></section>
