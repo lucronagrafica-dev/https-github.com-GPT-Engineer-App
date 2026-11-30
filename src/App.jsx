@@ -1,73 +1,24 @@
 import { useMemo, useState } from 'react';
-
-const products = [
-  { title: 'Catálogo de Produtos e Preços', category: 'Gestão e vendas', type: 'Arquivo digital', art: 'R$', tone: 'orange' },
-  { title: 'Pack de Agendas 2027', category: 'Papelaria', type: 'Pack de arquivos', art: '2027', tone: 'plum' },
-  { title: 'Pack de Calendários', category: 'Papelaria', type: 'Arquivo digital', art: 'CAL', tone: 'blue' },
-  { title: 'Tabelas de Preços para Gráfica', category: 'Gestão e vendas', type: 'Material editável', art: 'R$', tone: 'green' },
-];
-const categories = ['Todos', 'Gestão e vendas', 'Papelaria', 'Gráfica rápida', 'Brindes'];
-
-function Brand({ footer = false }) {
-  return <a className={`brand ${footer ? 'brand-footer' : ''}`} href="#inicio" aria-label="Lucro na Gráfica - início">
-    <img src="/logo-lucro-na-grafica.svg" alt="Lucro na Gráfica" />
-  </a>;
-}
-
-function ProductCard({ product, index }) {
-  return <article className="product-card">
-    <div className={`cover ${product.tone}`}>
-      <span className="cover-label">LUCRO NA GRÁFICA</span>
-      <strong>{product.art}</strong>
-      <span className="cover-foot">MATERIAL PROFISSIONAL <i>0{index + 1}</i></span>
-    </div>
-    <div className="product-meta"><small>{product.category}</small><h3>{product.title}</h3><span>{product.type}<b>↗</b></span></div>
-  </article>;
-}
-
-export default function App() {
-  const [category, setCategory] = useState('Todos');
-  const [query, setQuery] = useState('');
-  const filtered = useMemo(() => products.filter(p =>
-    (category === 'Todos' || p.category === category) &&
-    p.title.toLowerCase().includes(query.toLowerCase())
-  ), [category, query]);
-
-  return <div className="site">
-    <header className="topbar">
-      <Brand />
-      <nav><a className="active" href="#inicio">Início</a><a href="#biblioteca">Biblioteca</a><a href="#gratuitos">Gratuitos</a><a href="#cursos">Cursos</a></nav>
-      <div className="account"><button>Entrar</button><button className="orange-btn">Criar conta</button></div>
-    </header>
-
-    <main>
-      <section className="hero" id="inicio">
-        <div className="hero-copy">
-          <span className="overline"><i /> PLATAFORMA OFICIAL LUCRO NA GRÁFICA</span>
-          <h1>Tudo para sua gráfica<br/>crescer e <em>lucrar.</em></h1>
-          <p>Arquivos profissionais, ferramentas e conhecimento para quem quer começar ou levar sua gráfica a um novo nível.</p>
-          <div className="hero-links"><a className="orange-btn" href="#biblioteca">Explorar biblioteca <b>↗</b></a><a href="#gratuitos">Acessar materiais gratuitos</a></div>
-          <div className="hero-proof"><span><b>01</b> ARQUIVOS PROFISSIONAIS</span><span><b>02</b> CONHECIMENTO PRÁTICO</span><span><b>03</b> FOCO EM RESULTADOS</span></div>
-        </div>
-        <div className="hero-visual" aria-hidden="true"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-brand-card"><img src="/logo-lucro-na-grafica.svg" alt="" /><span>CRIE • PRODUZA • LUCRE</span></div><div className="hero-stamp">DO ARQUIVO<br/>À VENDA.</div></div>
-        <div className="hero-bottom"><span>CONHECIMENTO QUE MOVIMENTA SUA GRÁFICA</span><span>01 — 04</span></div>
-      </section>
-
-      <section className="section" id="biblioteca">
-        <div className="section-head"><div><small>ESCOLHAS DE QUEM FAZ ACONTECER</small><h2>Mais procurados<span>.</span></h2></div><a href="#explorar">Ver biblioteca completa ↗</a></div>
-        <div className="cards">{products.map((p,i)=><ProductCard key={p.title} product={p} index={i}/>)}</div>
-      </section>
-
-      <section className="section browse" id="explorar">
-        <div className="section-head"><div><small>ENCONTRE O MATERIAL CERTO</small><h2>Explore a biblioteca<span>.</span></h2></div><label className="search">⌕ <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar arquivos e produtos..."/></label></div>
-        <div className="filters">{categories.map(c=><button key={c} onClick={()=>setCategory(c)} className={category===c?'chosen':''}>{c}</button>)}</div>
-        <div className="cards">{filtered.length ? filtered.map((p,i)=><ProductCard key={p.title} product={p} index={i}/>) : <p className="empty">Nenhum material encontrado. Tente outra busca.</p>}</div>
-      </section>
-
-      <section className="free" id="gratuitos"><div><small>CONTEÚDO PARA IMPULSIONAR SUA GRÁFICA</small><h2>Aprenda, aplique<br/>e <em>cresça.</em></h2><p>Materiais gratuitos para colocar novas ideias em prática e melhorar seus resultados no dia a dia.</p><a className="orange-btn" href="#biblioteca">Explorar materiais gratuitos ↗</a></div><div className="free-art"><span>GRÁTIS</span><b>BAIXE<br/>APRENDA<br/>APLIQUE<span>.</span></b></div></section>
-
-      <section className="section courses" id="cursos"><div className="section-head"><div><small>EVOLUA SUAS HABILIDADES</small><h2>Conhecimento que vira resultado<span>.</span></h2></div></div><div className="course"><div><small>FORMAÇÃO • EM BREVE</small><h3>Do Corel ao Lucro</h3><p>Aprenda CorelDRAW aplicado à rotina de uma gráfica rápida, da criação à produção.</p><label>EM DESENVOLVIMENTO</label></div><div className="course-art">COREL<br/><b>→</b><br/>LUCRO</div></div></section>
-    </main>
-    <footer><Brand footer/><span>Feito para quem transforma impressão em negócio.</span><small>© 2026 LUCRO NA GRÁFICA</small></footer>
-  </div>;
+const products=[
+{title:'Catálogo de Produtos e Preços',category:'Gestão e vendas',type:'Arquivo digital',art:'R$',tone:'orange',tag:'MAIS VENDIDO'},
+{title:'Pack de Agendas 2027',category:'Papelaria',type:'Pack de arquivos',art:'2027',tone:'plum',tag:'NOVO'},
+{title:'Pack de Calendários',category:'Papelaria',type:'Arquivo digital',art:'CAL',tone:'blue',tag:'PAPELARIA'},
+{title:'Tabelas de Preços para Gráfica',category:'Gestão e vendas',type:'Material editável',art:'R$',tone:'green',tag:'GESTÃO'},
+{title:'Pack de Miolos para Agendas',category:'Papelaria',type:'Arquivos para impressão',art:'MIOLO',tone:'sand',tag:'ARQUIVOS'},
+{title:'Materiais para Gráfica Rápida',category:'Gráfica rápida',type:'Coleção de arquivos',art:'PRINT',tone:'red',tag:'PRODUÇÃO'},
+{title:'Pack de Etiquetas Escolares',category:'Papelaria',type:'Pack de arquivos',art:'ETQ',tone:'purple',tag:'ESCOLAR'}];
+const categories=['Todos','Gestão e vendas','Papelaria','Gráfica rápida','Brindes'];
+function Brand(){return <a className="brand" href="#inicio"><img src="/logo-lucro-na-grafica.svg" alt="Lucro na Gráfica"/></a>}
+function Poster({product,index}){return <article className="poster-card"><div className={'poster-art '+product.tone}><span className="poster-brand">LUCRO NA GRÁFICA</span><strong>{product.art}</strong><span className="poster-bottom">MATERIAL PROFISSIONAL <i>0{index+1}</i></span><span className="poster-tag">{product.tag}</span></div><div className="poster-info"><h3>{product.title}</h3><p>{product.type}</p></div></article>}
+function Shelf({title,kicker,items}){return <section className="shelf"><div className="shelf-heading"><div><span>{kicker}</span><h2>{title}<b>.</b></h2></div><a href="#biblioteca">Ver todos <i>↗</i></a></div><div className="poster-row">{items.map((p,i)=><Poster key={p.title} product={p} index={i}/>)}</div></section>}
+export default function App(){
+const [category,setCategory]=useState('Todos');const [query,setQuery]=useState('');
+const filtered=useMemo(()=>products.filter(p=>(category==='Todos'||p.category===category)&&p.title.toLowerCase().includes(query.toLowerCase())),[category,query]);
+return <div className="stream-site"><header className="stream-nav"><Brand/><nav><a className="selected" href="#inicio">Início</a><a href="#biblioteca">Biblioteca</a><a href="#gratuitos">Gratuitos</a><a href="#cursos">Cursos</a></nav><div className="nav-actions"><a href="#cursos">Entrar</a><a className="nav-cta" href="#biblioteca">Explorar</a></div></header>
+<main><section className="stream-hero" id="inicio"><div className="hero-backdrop"></div><div className="stream-hero-copy"><span className="hero-eyebrow"><i/> SUA CENTRAL DE CONTEÚDO PARA GRÁFICAS</span><h1>Inspire-se.<br/>Produza mais.<br/><em>Lucre sempre.</em></h1><p>Uma biblioteca de arquivos, ideias e treinamentos para quem vive de impressão — ou quer começar nesse mercado.</p><div className="stream-hero-actions"><a className="primary-action" href="#biblioteca">Explorar biblioteca <b>↗</b></a><a className="secondary-action" href="#gratuitos">Ver conteúdos grátis</a></div><div className="hero-metrics"><span><b>01</b> ARQUIVOS</span><span><b>02</b> TREINAMENTOS</span><span><b>03</b> IDEIAS PARA VENDER</span></div></div>
+<div className="hero-feature"><div className="feature-screen"><div className="feature-topline"><span>DESTAQUE LUCRO NA GRÁFICA</span><span>CONTEÚDO EXCLUSIVO</span></div><div className="feature-art"><div className="feature-orbit"></div><img src="/logo-lucro-na-grafica.svg" alt="Lucro na Gráfica"/><span>DO ARQUIVO À VENDA</span></div><div className="feature-caption"><small>COMECE AQUI</small><strong>Conhecimento que vira resultado.</strong></div></div><div className="feature-under"><span>PLATAFORMA LUCRO NA GRÁFICA</span><span>01 / 07</span></div></div></section>
+<div className="stream-content"><Shelf title="Continue evoluindo" kicker="PARA SUA GRÁFICA" items={products.slice(0,4)}/><Shelf title="Mais procurados" kicker="ESCOLHAS DA COMUNIDADE" items={[products[0],products[3],products[1],products[6],products[2]]}/>
+<section className="browse-stream" id="biblioteca"><div className="browse-title"><div><span>EXPLORE POR CATEGORIA</span><h2>Biblioteca completa<b>.</b></h2></div><label className="stream-search">⌕<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar materiais..."/></label></div><div className="stream-filters">{categories.map(c=><button key={c} onClick={()=>setCategory(c)} className={category===c?'active-filter':''}>{c}</button>)}</div><div className="browse-grid">{filtered.map((p,i)=><Poster key={p.title} product={p} index={i}/>)}</div>{!filtered.length&&<p className="no-results">Não encontramos materiais com esse nome.</p>}</section>
+<section className="free-strip" id="gratuitos"><div><span>ACESSO GRATUITO</span><h2>Aprenda algo novo.<br/><em>Coloque em prática.</em></h2><p>Conteúdos e materiais gratuitos para dar o próximo passo na sua gráfica.</p><a className="primary-action" href="#biblioteca">Ver materiais gratuitos ↗</a></div><div className="free-stamp">BAIXE<br/>APRENDA<br/><b>APLIQUE.</b></div></section>
+<section className="course-shelf" id="cursos"><div className="shelf-heading"><div><span>APRENDA NO SEU RITMO</span><h2>Treinamentos <b>em destaque.</b></h2></div></div><div className="course-feature"><div><span>FORMAÇÃO • EM DESENVOLVIMENTO</span><h3>Do Corel<br/>ao <em>Lucro.</em></h3><p>Do primeiro arquivo à produção profissional: CorelDRAW aplicado à rotina de uma gráfica rápida.</p><a className="primary-action" href="#inicio">Conhecer o treinamento ↗</a></div><div className="course-visual"><span>COREL</span><b>→</b><strong>LUCRO</strong><small>CRIAR • PRODUZIR • VENDER</small></div></div></section></div></main><footer className="stream-footer"><Brand/><span>Feito para quem transforma impressão em negócio.</span><small>© 2026 LUCRO NA GRÁFICA</small></footer></div>;
 }
