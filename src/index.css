@@ -10,3 +10,26 @@
 @media(max-width:1050px){.hero-feature-art{right:1%;transform:translateY(-50%) scale(.8);opacity:.78}.hero-copy{max-width:550px}.browse-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-card{flex-basis:225px}}
 @media(max-width:760px){.topbar{height:auto;min-height:72px;flex-wrap:wrap;padding:10px 5%;gap:10px}.brand{width:165px;height:43px}.brand img{max-height:40px}nav{order:3;width:100%;height:30px;justify-content:space-between;gap:8px}nav a{font-size:10px}.account button{padding:8px 10px;font-size:9px}.hero{min-height:600px;padding:60px 7% 65px;align-items:flex-start}.hero h1{font-size:49px;letter-spacing:-2.5px}.hero p{font-size:15px}.hero-feature-art{right:-120px;top:auto;bottom:-45px;transform:scale(.63);transform-origin:bottom right;opacity:.32}.hero-caption{margin-top:35px}.rail-section,.category-section,.browse{padding-left:6%;padding-right:6%}.rail-heading h2{font-size:23px}.product-card{flex-basis:205px}.cover{height:145px}.category-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.category-tile{height:110px}.free{margin:40px 6%;padding:30px 7%;min-height:340px}.free h2,.course-copy h2{font-size:30px}.free-art{position:absolute;right:-75px;bottom:-35px;opacity:.28}.browse-heading{align-items:flex-start;flex-direction:column;gap:15px}.search{width:100%}.browse-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.browse-grid .cover{height:145px}.courses{margin:45px 6%;padding:28px 6%;grid-template-columns:1fr;gap:20px}.course-card{min-height:200px}footer{padding:25px 6%;gap:12px;flex-wrap:wrap}footer>span{order:3;width:100%}}
 @media(max-width:390px){.account{gap:5px}.account button{padding:8px}.hero h1{font-size:43px}.product-card{flex-basis:185px}.cover{height:132px}.cover strong{font-size:36px}.category-tile strong{font-size:14px}}
+
+
+/* Hero carousel: autoplay, controls and per-feature color mood */
+.hero { transition:background .45s ease; }
+.hero-backdrop { transition:background .5s ease; }
+.hero-plum .hero-backdrop { background:linear-gradient(90deg,#111 0%,#111 37%,#111b 58%,#1112 100%),radial-gradient(ellipse at 78% 50%,#58364f 0%,#291c2b 33%,#111 68%); }
+.hero-blue .hero-backdrop { background:linear-gradient(90deg,#111 0%,#111 37%,#111b 58%,#1112 100%),radial-gradient(ellipse at 78% 50%,#285b68 0%,#192a30 33%,#111 68%); }
+.hero-green .hero-backdrop { background:linear-gradient(90deg,#111 0%,#111 37%,#111b 58%,#1112 100%),radial-gradient(ellipse at 78% 50%,#3c593d 0%,#202a20 33%,#111 68%); }
+.hero-sand .hero-backdrop { background:linear-gradient(90deg,#111 0%,#111 37%,#111b 58%,#1112 100%),radial-gradient(ellipse at 78% 50%,#776443 0%,#332a1d 33%,#111 68%); }
+.hero-red .hero-backdrop { background:linear-gradient(90deg,#111 0%,#111 37%,#111b 58%,#1112 100%),radial-gradient(ellipse at 78% 50%,#71352d 0%,#321c19 33%,#111 68%); }
+.hero-controls { position:absolute;right:8%;bottom:25px;display:flex;align-items:center;gap:12px;z-index:5; }
+.hero-controls>button { width:34px;height:34px;border:1px solid #ffffff55;background:#1119;color:white;font-size:25px;line-height:1;cursor:pointer;border-radius:2px; }
+.hero-controls>button:hover { background:var(--orange);border-color:var(--orange);color:#160d08; }
+.hero-controls>span { font-size:9px;letter-spacing:1.5px;color:#c5b7ab;margin-left:5px; }
+.hero-dots { display:flex;align-items:center;gap:6px; }
+.hero-dots button { width:17px;height:3px;padding:0;border:0;background:#ffffff55;cursor:pointer;transition:width .2s,background .2s; }
+.hero-dots button.selected { width:31px;background:var(--orange); }
+.hero-copy { animation:heroCopyIn .45s ease both; }
+.hero-feature-art { animation:heroArtIn .55s ease both; }
+@keyframes heroCopyIn { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
+@keyframes heroArtIn { from {opacity:0;transform:translate(12px,-48%)} to {opacity:1;transform:translate(0,-50%)} }
+@media(max-width:760px) { .hero-controls {right:6%;bottom:17px}.hero-controls>button{width:30px;height:30px}.hero-dots button{width:12px}.hero-dots button.selected{width:23px}.hero-controls>span{font-size:8px} }
+@media(prefers-reduced-motion:reduce) { .hero-copy,.hero-feature-art{animation:none}.hero,.hero-backdrop{transition:none} }
