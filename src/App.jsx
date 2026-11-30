@@ -34,7 +34,7 @@ export default function App() {
         <Brand />
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">☰</button>
         <nav className={menuOpen ? 'nav-open' : ''} onClick={() => setMenuOpen(false)}>
-          <a href="#inicio">INÍCIO</a><a href="#cursos">CURSOS</a><a href="#arquivos">ARQUIVOS</a><a href="#grafica">GRÁFICA RÁPIDA</a><a href="#conteudos">CONTEÚDOS</a><a href="#sobre">SOBRE</a>
+          <a href="#inicio">INÍCIO</a><a href="#cursos">TREINAMENTOS</a><a href="#arquivos">ARQUIVOS DIGITAIS</a><a href="#gratuitos">ARQUIVOS GRATUITOS</a>
         </nav>
       </div>
     </header>
