@@ -36,7 +36,7 @@ export default function App() {
         <Brand />
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">☰</button>
         <nav className={menuOpen ? 'nav-open' : ''} onClick={() => setMenuOpen(false)}>
-          <a href="#inicio">Início</a><a href="#cursos">Cursos</a><a href="#arquivos">Arquivos</a><a href="#gratuitos">Gratuitos</a><a href="#sobre">Sobre</a>
+          <a href="#inicio">Início</a><a href="#cursos">Cursos</a><a href="#arquivos">Arquivos</a><a href="#gratuitos">Gratuitos</a><a href="#conteudos">Conteúdos</a><a href="#sobre">Sobre</a>
         </nav>
       </header>
       <main>
@@ -65,6 +65,14 @@ export default function App() {
         <section className="section-block course-section" id="cursos">
           <div className="section-heading"><div><span className="eyebrow">FORMAÇÃO E CONHECIMENTO</span><h2>Aprenda para ir mais longe<span>.</span></h2><p>Treinamentos práticos pensados para quem trabalha com impressão, papelaria e brindes.</p></div><span className="section-number">02 / CURSOS</span></div>
           <div className="course-feature"><div className="course-symbol">COREL <b>→</b> LUCRO</div><div><span className="eyebrow">NOVO TREINAMENTO • EM DESENVOLVIMENTO</span><h3>Do Corel ao Lucro</h3><p>Aprenda a criar artes, preparar arquivos e dar os primeiros passos no universo profissional do CorelDRAW.</p></div><span className="course-status">EM BREVE</span></div>
+        </section>
+        <section className="section-block content-section" id="conteudos">
+          <div className="section-heading"><div><span className="eyebrow">CONHECIMENTO PARA O DIA A DIA</span><h2>Conteúdo que ajuda sua gráfica a crescer<span>.</span></h2><p>Dicas práticas para produzir melhor, vender mais e tomar decisões com segurança.</p></div><span className="section-number">03 / CONTEÚDOS</span></div>
+          <div className="content-grid">
+            <a className="content-card" href="https://www.instagram.com/lucronagrafica/" target="_blank" rel="noreferrer"><span className="content-index">01 — NEGÓCIO</span><strong>Comece e desenvolva sua gráfica</strong><p>Ideias, orientações e caminhos para quem quer entrar no mercado gráfico.</p><span className="content-cta">Ver conteúdos ↗</span></a>
+            <a className="content-card" href="https://www.instagram.com/lucronagrafica/" target="_blank" rel="noreferrer"><span className="content-index">02 — PRODUÇÃO</span><strong>Materiais, máquinas e processos</strong><p>Conheça produtos, equipamentos e técnicas para melhorar sua produção.</p><span className="content-cta">Ver conteúdos ↗</span></a>
+            <a className="content-card" href="https://youtube.com/@lucronagrafica" target="_blank" rel="noreferrer"><span className="content-index">03 — APRENDIZADO</span><strong>Aprenda na prática</strong><p>Tutoriais e demonstrações para desenvolver suas habilidades no mercado gráfico.</p><span className="content-cta">Assistir no YouTube ↗</span></a>
+          </div>
         </section>
         <section className="about-section" id="sobre"><div className="about-mark"><Brand /><span>DESDE A IDEIA ATÉ A PRODUÇÃO</span></div><div className="about-copy"><span className="eyebrow">SOBRE A LUCRO NA GRÁFICA</span><h2>Mais conhecimento.<br /><em>Mais possibilidades.</em></h2><p>A Lucro na Gráfica nasceu para compartilhar conhecimento e recursos com quem deseja empreender no mercado gráfico e com quem já vive a rotina de uma gráfica rápida.</p><p>Aqui você encontra materiais digitais, orientações e novidades para transformar criatividade em oportunidades de negócio.</p><a className="text-link" href="https://www.instagram.com/lucronagrafica/" target="_blank" rel="noreferrer">Acompanhe nosso trabalho <span>↗</span></a></div></section>
       </main>
