@@ -65,3 +65,7 @@ nav a{color:#716b64}nav a:hover,nav a.active{color:#211d19}
 .course-card>span{color:#b84d12}.course-card p{color:#71675e}.course-card label{border-color:#d6a989;color:#a84c1e}
 footer{border-color:#e7e1d9;color:#817970;background:#fff}
 @media(max-width:760px){.hero{background:#f3f1ec}}
+
+/* Dark charcoal brand header + social footer */
+.topbar{background:#242321;border-bottom:1px solid #3a3835;box-shadow:0 4px 18px #0002}.topbar nav a{color:#c5c0ba}.topbar nav a:hover,.topbar nav a.active{color:#fff}.topbar nav a.active:after{background:var(--orange)}
+footer{display:block;background:#242321;border-top:0;color:#bcb5ad;padding:28px 6% 24px}.footer-main{display:flex;align-items:center;justify-content:space-between;gap:18px}.footer-main .brand{width:190px}.footer-main>span{font-size:11px;color:#c0b9b1}.footer-main>small{font-size:9px;letter-spacing:1px;color:#918980}.social-area{border-top:1px solid #ffffff20;margin-top:22px;padding-top:17px;display:flex;align-items:center;justify-content:space-between;gap:16px}.social-area>strong{font-size:9px;letter-spacing:1.7px;color:#ff985c}.social-area>div{display:flex;gap:22px;flex-wrap:wrap}.social-area span{font-size:11px;color:#e0dad3}@media(max-width:760px){.footer-main{align-items:flex-start;flex-direction:column}.social-area{align-items:flex-start;flex-direction:column}.social-area>div{gap:16px}}
