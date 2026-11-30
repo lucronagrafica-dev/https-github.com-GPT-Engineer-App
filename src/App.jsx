@@ -55,8 +55,7 @@ export default function App() {
 
   return <div className="site" id="inicio">
     <header className="topbar"><Brand />
-      <nav><a className="active" href="#inicio">Início</a><a href="#biblioteca">Biblioteca</a><a href="#categorias">Categorias</a><a href="#gratuitos">Gratuitos</a><a href="#cursos">Cursos</a></nav>
-      <div className="account"><button>Entrar</button><button className="orange-btn">Criar conta</button></div>
+      <nav><a className="active" href="#inicio">Início</a><a href="#biblioteca">Loja</a><a href="#categorias">Categorias</a><a href="#gratuitos">Gratuitos</a><a href="#cursos">Cursos</a></nav>
     </header>
     <main>
       <section className={'hero hero-' + current.tone} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={e => {touchStart.current=e.touches[0].clientX;}} onTouchEnd={e => {if(touchStart.current!==null){const delta=e.changedTouches[0].clientX-touchStart.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);touchStart.current=null;}}}>
@@ -84,6 +83,6 @@ export default function App() {
         <section className="courses" id="cursos"><div className="course-copy"><small>APRENDA • PRATIQUE • LUCRE</small><h2>Conhecimento que<br/>vira <em>resultado.</em></h2><p>Treinamentos pensados para a realidade de quem trabalha com impressão, papelaria e brindes.</p><a className="orange-btn" href="#cursos">Conhecer treinamentos ↗</a></div><div className="course-card"><span>FORMAÇÃO EM DESTAQUE</span><div className="course-mark">COREL <b>→</b> LUCRO</div><h3>Do Corel ao Lucro</h3><p>Do primeiro arquivo à produção profissional.</p><label>EM DESENVOLVIMENTO</label></div></section>
       </div>
     </main>
-    <footer><Brand/><span>Feito para quem transforma impressão em negócio.</span><small>© 2026 LUCRO NA GRÁFICA</small></footer>
+    <footer><div className="footer-main"><Brand/><span>Feito para quem transforma impressão em negócio.</span><small>© 2026 LUCRO NA GRÁFICA</small></div><div className="social-area" id="redes"><strong>ACOMPANHE NAS REDES</strong><div><span>Instagram</span><span>Facebook</span><span>YouTube</span><span>TikTok</span></div></div></footer>
   </div>;
 }
