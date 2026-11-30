@@ -1,14 +1,15 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 const products = [
-  { title: 'Catálogo de Produtos e Preços', category: 'Gestão e vendas', type: 'Arquivo digital', art: 'R$', tone: 'orange', tag: 'MAIS VENDIDO' },
-  { title: 'Pack de Agendas 2027', category: 'Papelaria', type: 'Pack de arquivos', art: '2027', tone: 'plum', tag: 'NOVO' },
-  { title: 'Pack de Calendários', category: 'Papelaria', type: 'Arquivo digital', art: 'CAL', tone: 'blue', tag: 'ARQUIVOS' },
-  { title: 'Tabelas de Preços para Gráfica', category: 'Gestão e vendas', type: 'Material editável', art: 'R$', tone: 'green', tag: 'ESSENCIAL' },
-  { title: 'Pack de Cartões de Visita', category: 'Gráfica rápida', type: 'Arquivos editáveis', art: 'VISIT', tone: 'sand', tag: 'POPULAR' },
-  { title: 'Pack de Sacolas Premium', category: 'Brindes', type: 'Modelos editáveis', art: 'PAPER', tone: 'red', tag: 'DESTAQUE' },
+  { title: 'Catálogo de Produtos e Preços', category: 'Gestão e vendas', type: 'Arquivo digital', art: 'R$', tone: 'orange', tag: 'MAIS VENDIDO', description: 'Organize seus preços, valorize seu trabalho e venda com mais segurança.' },
+  { title: 'Pack de Agendas 2027', category: 'Papelaria', type: 'Pack de arquivos', art: '2027', tone: 'plum', tag: 'NOVO', description: 'Arquivos prontos para personalizar e produzir na sua gráfica.' },
+  { title: 'Pack de Calendários', category: 'Papelaria', type: 'Arquivo digital', art: 'CAL', tone: 'blue', tag: 'DESTAQUE', description: 'Modelos editáveis para ampliar seu catálogo de produtos.' },
+  { title: 'Tabelas de Preços para Gráfica', category: 'Gestão e vendas', type: 'Material editável', art: 'R$', tone: 'green', tag: 'ESSENCIAL', description: 'Tenha referências organizadas para montar seus orçamentos.' },
+  { title: 'Pack de Cartões de Visita', category: 'Gráfica rápida', type: 'Arquivos editáveis', art: 'VISIT', tone: 'sand', tag: 'POPULAR', description: 'Artes prontas para personalizar e oferecer aos seus clientes.' },
+  { title: 'Pack de Sacolas Premium', category: 'Brindes', type: 'Modelos editáveis', art: 'PAPER', tone: 'red', tag: 'DESTAQUE', description: 'Apresente opções profissionais para seus clientes corporativos.' },
 ];
 const categories = ['Todos', 'Gestão e vendas', 'Papelaria', 'Gráfica rápida', 'Brindes'];
+const featured = [products[0], products[1], products[2], products[5]];
 
 function Brand() {
   return <a className="brand" href="#inicio"><img src="/logo-lucro-na-grafica.svg" alt="Lucro na Gráfica" /></a>;
@@ -29,7 +30,7 @@ function ProductRail({ title, eyebrow, items, offset = 0 }) {
   const rail = useRef(null);
   return <section className="rail-section">
     <div className="rail-heading"><div><small>{eyebrow}</small><h2>{title}<span>.</span></h2></div>
-      <div className="rail-arrows"><button onClick={() => rail.current.scrollBy({left:-430,behavior:'smooth'})}>‹</button><button onClick={() => rail.current.scrollBy({left:430,behavior:'smooth'})}>›</button></div>
+      <div className="rail-arrows"><button aria-label="Voltar produtos" onClick={() => rail.current.scrollBy({left:-430,behavior:'smooth'})}>‹</button><button aria-label="Avançar produtos" onClick={() => rail.current.scrollBy({left:430,behavior:'smooth'})}>›</button></div>
     </div>
     <div className="rail-track" ref={rail}>{items.map((p,i)=><ProductCard key={p.title} product={p} index={offset+i}/>)}</div>
   </section>;
@@ -38,6 +39,18 @@ function ProductRail({ title, eyebrow, items, offset = 0 }) {
 export default function App() {
   const [category, setCategory] = useState('Todos');
   const [query, setQuery] = useState('');
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStart = useRef(null);
+  const current = featured[slide];
+
+  useEffect(() => {
+    if (paused) return undefined;
+    const timer = window.setInterval(() => setSlide(value => (value + 1) % featured.length), 7000);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const changeSlide = direction => setSlide(value => (value + direction + featured.length) % featured.length);
   const filtered = useMemo(() => products.filter(p => (category === 'Todos' || p.category === category) && p.title.toLowerCase().includes(query.toLowerCase())), [category, query]);
 
   return <div className="site" id="inicio">
@@ -46,14 +59,16 @@ export default function App() {
       <div className="account"><button>Entrar</button><button className="orange-btn">Criar conta</button></div>
     </header>
     <main>
-      <section className="hero"><div className="hero-backdrop"/>
-        <div className="hero-copy"><span className="hero-kicker"><i/> PLATAFORMA LUCRO NA GRÁFICA <b>DESTAQUE</b></span>
-          <h1>Transforme ideias<br/>em <em>lucro.</em></h1>
-          <p>Arquivos profissionais, ferramentas e treinamentos para você produzir melhor, vender mais e fazer sua gráfica crescer.</p>
-          <div className="hero-links"><a className="orange-btn" href="#biblioteca">Explorar biblioteca <b>↗</b></a><a className="ghost-link" href="#gratuitos">Ver materiais gratuitos</a></div>
-          <div className="hero-caption"><span>EM DESTAQUE</span><b>CATÁLOGO • PAPELARIA • GRÁFICA RÁPIDA</b></div>
+      <section className={'hero hero-' + current.tone} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={e => {touchStart.current=e.touches[0].clientX;}} onTouchEnd={e => {if(touchStart.current!==null){const delta=e.changedTouches[0].clientX-touchStart.current;if(Math.abs(delta)>45)changeSlide(delta<0?1:-1);touchStart.current=null;}}}>
+        <div className="hero-backdrop"/>
+        <div className="hero-copy" key={current.title}><span className="hero-kicker"><i/> PLATAFORMA LUCRO NA GRÁFICA <b>{current.tag}</b></span>
+          <h1>{current.title === 'Catálogo de Produtos e Preços' ? <>Transforme ideias<br/>em <em>lucro.</em></> : <>{current.title}<br/><em>para sua gráfica.</em></>}</h1>
+          <p>{current.description}</p>
+          <div className="hero-links"><a className="orange-btn" href="#biblioteca">Conhecer produto <b>↗</b></a><a className="ghost-link" href="#biblioteca">Explorar biblioteca</a></div>
+          <div className="hero-caption"><span>EM DESTAQUE</span><b>{current.category.toUpperCase()} • LUCRO NA GRÁFICA</b></div>
         </div>
-        <div className="hero-feature-art"><div className="feature-glow"/><div className="feature-sheet sheet-back">IDEIAS QUE<br/>VIRAM LUCRO</div><div className="feature-sheet sheet-front"><small>GUIA PARA SUA GRÁFICA</small><strong>DO ARQUIVO<br/>À VENDA.</strong><span>LUCRO NA GRÁFICA</span></div><div className="feature-orbit">CRIE<br/>PRODUZA<br/>LUCRE</div></div>
+        <div className="hero-feature-art" key={current.art}><div className="feature-glow"/><div className={'feature-sheet sheet-back ' + current.tone}>{current.art}</div><div className="feature-sheet sheet-front"><small>{current.tag}</small><strong>{current.title.toUpperCase()}</strong><span>LUCRO NA GRÁFICA</span></div><div className="feature-orbit">CRIE<br/>PRODUZA<br/>LUCRE</div></div>
+        <div className="hero-controls"><button onClick={() => changeSlide(-1)} aria-label="Banner anterior">‹</button><div className="hero-dots">{featured.map((item,i)=><button key={item.title} className={slide===i?'selected':''} onClick={()=>setSlide(i)} aria-label={'Mostrar banner '+(i+1)}/>)}</div><button onClick={() => changeSlide(1)} aria-label="Próximo banner">›</button><span>{String(slide+1).padStart(2,'0')} / {String(featured.length).padStart(2,'0')}</span></div>
       </section>
       <div className="content-wrap" id="biblioteca">
         <ProductRail title="Continue evoluindo" eyebrow="SELEÇÃO PARA SUA GRÁFICA" items={products.slice(0,4)} />
