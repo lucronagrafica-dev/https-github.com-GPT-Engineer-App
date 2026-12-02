@@ -32,7 +32,7 @@ export default function App() {
     <header className="topbar">
       <div className="container header-inner">
         <Brand />
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">☰</button>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}> {menuOpen ? "×" : "☰"} </button>
         <nav className={menuOpen ? 'nav-open' : ''} onClick={() => setMenuOpen(false)}>
           <a href="#inicio">INÍCIO</a><a href="#cursos">TREINAMENTOS</a><a href="#arquivos">ARQUIVOS DIGITAIS</a><a href="#gratuitos">ARQUIVOS GRATUITOS</a>
         </nav>
@@ -92,6 +92,14 @@ export default function App() {
 
       <section className="container about-founder" id="sobre"><div className="founder-mark"><Brand/><span>CONHECIMENTO • PRÁTICA • RESULTADO</span></div><div className="founder-copy"><span className="section-kicker">SOBRE A LUCRO NA GRÁFICA</span><h2>Olá, seja bem-vindo!</h2><p>A Lucro na Gráfica é um projeto criado para compartilhar conhecimento com pessoas que desejam começar no ramo de gráfica rápida e com profissionais que já atuam no mercado.</p><p>Aqui reunimos produtos digitais, treinamentos e conteúdos sobre criação, impressão, papelaria personalizada, brindes e gestão de gráfica.</p><a className="product-link" href="https://www.instagram.com/lucronagrafica/" target="_blank" rel="noreferrer">ACOMPANHE NOSSO TRABALHO ↗</a></div></section>
     </main>
+    <a className="whatsapp-float" href="https://wa.me/5583993366952?text=Ol%C3%A1!%20Vim%20pelo%20site%20Lucro%20na%20Gr%C3%A1fica." target="_blank" rel="noreferrer" aria-label="Fale com a Lucro na Gráfica pelo WhatsApp"><span className="whatsapp-icon">☏</span><span>Fale conosco</span></a>
+    <nav className="mobile-dock" aria-label="Navegação rápida">
+      <a href="#inicio"><span>⌂</span>Início</a>
+      <a href="#cursos"><span>▣</span>Cursos</a>
+      <a href="#arquivos"><span>▤</span>Arquivos</a>
+      <a href="#gratuitos"><span>☆</span>Gratuitos</a>
+      <a href="#sobre"><span>◎</span>Sobre</a>
+    </nav>
     <footer><div className="container footer-inner"><Brand/><p>Recursos e conhecimento para fazer sua gráfica evoluir.</p><div className="footer-social"><a href="https://www.instagram.com/lucronagrafica/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.tiktok.com/@lucronagrafica" target="_blank" rel="noreferrer">TikTok ↗</a><a href="https://youtube.com/@lucronagrafica" target="_blank" rel="noreferrer">YouTube ↗</a></div><small>© 2026 LUCRO NA GRÁFICA</small></div></footer>
   </div>;
 }
