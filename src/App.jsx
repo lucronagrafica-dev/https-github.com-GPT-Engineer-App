@@ -47,11 +47,11 @@ export default function App() {
             <p>Um espaço para quem deseja começar no mercado gráfico ou aprimorar os resultados de uma gráfica que já está em funcionamento.</p>
             <a className="orange-button" href="#arquivos">EXPLORE NOSSOS ARQUIVOS <b>→</b></a>
           </div>
-          <div className="hero-art">
-            <div className="hero-art-orange"></div>
-            <div className="hero-paper paper-one"><span>IDEIA</span><b>CRIAR</b><small>DESIGN • IMPRESSÃO</small></div>
-            <div className="hero-paper paper-two"><span>SEU NEGÓCIO</span><b>DO ZERO<br/>AO LUCRO</b><small>LUCRO NA GRÁFICA</small></div>
-            <div className="hero-dot">+</div>
+          <div className="hero-art hero-art-showcase">
+            <picture>
+              <source media="(max-width: 650px)" srcSet="/hero-produtos-lucro-mobile.webp" />
+              <img src="/hero-produtos-lucro.webp" alt="Coleção Criar e treinamento Do Zero ao Lucro, da Lucro na Gráfica" />
+            </picture>
           </div>
         </div>
       </section>
