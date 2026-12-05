@@ -49,8 +49,7 @@ export default function App() {
           </div>
           <div className="hero-art hero-art-showcase">
             <picture>
-              <source media="(max-width: 650px)" srcSet="/hero-produtos-lucro-mobile.webp" />
-              <img src="/hero-produtos-lucro.webp" alt="Coleção Criar e treinamento Do Zero ao Lucro, da Lucro na Gráfica" />
+              <img src="/hero-produtos-lucro.webp" alt="Produtos gráficos personalizados da Lucro na Gráfica sobre uma bancada de madeira" />
             </picture>
           </div>
         </div>
