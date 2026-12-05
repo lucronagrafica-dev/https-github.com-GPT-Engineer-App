@@ -197,3 +197,15 @@ section[id]{scroll-margin-top:100px}
   .hero-desktop-banner{display:none}
   .hero-fullbleed .hero-mobile-layout{display:flex!important}
 }
+
+
+/* HERO FULL-BLEED — cenário gráfico ocupa toda a largura da seção */
+.hero{position:relative;isolation:isolate;min-height:620px;overflow:hidden;background:#242424;border:0}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(90deg,#242424 0%,rgba(36,36,36,.96) 27%,rgba(36,36,36,.35) 53%,rgba(36,36,36,.02) 100%),url('/hero-cenario-produtos.webp');background-repeat:no-repeat;background-size:100% 100%,auto 100%;background-position:center,right center}
+.hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:82px;background:url('/hero-madeira-faixa.webp') center bottom/100% 100% no-repeat;box-shadow:0 -10px 28px rgba(0,0,0,.12)}
+.hero-inner{position:relative;z-index:1;width:min(1450px,90%);min-height:620px;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:30px;padding-top:82px;padding-bottom:135px}
+.hero-copy{max-width:650px}
+.hero h1{font-size:clamp(48px,5.2vw,76px);line-height:1.02}
+.hero-art-showcase{min-height:1px;height:100%;background:none}
+@media(max-width:850px){.hero,.hero-inner{min-height:570px}.hero-inner{grid-template-columns:1fr .7fr;padding-top:65px;padding-bottom:120px}.hero::before{background-image:linear-gradient(90deg,#242424 0%,rgba(36,36,36,.94) 35%,rgba(36,36,36,.25) 100%),url('/hero-cenario-produtos.webp');background-size:100% 100%,auto 90%;background-position:center,right center}}
+@media(max-width:650px){.hero{min-height:850px}.hero-inner{min-height:850px;width:90%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:48px;padding-bottom:270px;gap:0}.hero-copy{max-width:100%}.hero h1{font-size:clamp(40px,11vw,52px);letter-spacing:-2px}.hero-art-showcase{display:none}.hero::before{background-image:linear-gradient(180deg,#242424 0%,rgba(36,36,36,.96) 38%,rgba(36,36,36,.05) 72%),url('/hero-cenario-produtos.webp');background-size:100% 100%,auto 48%;background-position:center,bottom right}.hero::after{height:65px;background-size:auto 100%;background-repeat:repeat-x}}
