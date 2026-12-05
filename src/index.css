@@ -156,38 +156,32 @@ section[id]{scroll-margin-top:100px}
 }
 
 
-/* Hero showcase with real branded artwork */
-.hero-art-showcase{
-  height:auto;
-  min-height:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:visible;
-  background:transparent;
+/* Hero: cenário de gráfica com bancada de madeira */
+.hero{
+  background-color:#242424;
+  background-image:linear-gradient(180deg,rgba(36,36,36,.06) 0%,rgba(36,36,36,.08) 70%,rgba(36,36,36,.02) 100%),url('/hero-madeira-lucro.webp');
+  background-repeat:no-repeat;
+  background-position:center bottom;
+  background-size:100% 155px;
+  border-bottom:0;
+  color:#fff;
 }
-.hero-art-showcase picture{
-  display:block;
-  width:100%;
-  max-width:560px;
-  line-height:0;
-}
-.hero-art-showcase img{
-  display:block;
-  width:100%;
-  height:auto;
-  object-fit:contain;
-  filter:drop-shadow(0 18px 30px #0005);
-  border-radius:4px;
+.hero-inner{min-height:530px;align-items:center;padding-top:48px;padding-bottom:175px;position:relative}
+.hero h1{color:#fff}
+.hero-copy p{color:#e0dcd8}
+.hero .section-kicker{color:#ff9a64}
+.hero-art-showcase{height:auto;min-height:0;display:flex;align-items:flex-end;justify-content:center;overflow:visible;background:transparent;align-self:stretch}
+.hero-art-showcase picture{display:block;width:100%;max-width:570px;line-height:0;margin-top:12px}
+.hero-art-showcase img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 18px 26px #0006);border-radius:3px}
+@media(max-width:850px){
+  .hero-inner{min-height:490px;padding-bottom:150px}
+  .hero-art-showcase picture{max-width:490px}
 }
 @media(max-width:650px){
-  .hero-inner{gap:16px}
-  .hero-art-showcase{
-    width:100%;
-    height:auto;
-    margin:0;
-    transform:none;
-  }
+  .hero{background-size:auto 115px;background-position:center bottom}
+  .hero-inner{min-height:0;display:flex;flex-direction:column;align-items:stretch;padding-top:38px;padding-bottom:125px;gap:12px}
+  .hero h1{font-size:clamp(39px,11vw,48px);letter-spacing:-2px}
+  .hero-art-showcase{width:100%;height:auto;margin:0;transform:none;align-self:center}
   .hero-art-showcase picture{width:100%;max-width:440px;margin:0 auto}
-  .hero-art-showcase img{width:100%;max-height:340px;object-fit:contain}
+  .hero-art-showcase img{width:100%;max-height:360px;object-fit:contain}
 }
