@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900">
+<defs>
+ <linearGradient id="bg" x2="1" y2="0"><stop stop-color="#202020"/><stop offset=".55" stop-color="#292521"/><stop offset="1" stop-color="#171717"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#9a6038"/><stop offset=".18" stop-color="#754326"/><stop offset=".55" stop-color="#a36a40"/><stop offset="1" stop-color="#60371f"/></linearGradient>
+ <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e7e3dc"/></linearGradient>
+ <linearGradient id="orange" x2="1" y2="1"><stop stop-color="#ff8a3d"/><stop offset="1" stop-color="#d94d0c"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="16"/><feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grain" width="220" height="45" patternUnits="userSpaceOnUse"><path d="M0 8 Q55 2 110 10 T220 8 M0 30 Q60 23 120 32 T220 29" fill="none" stroke="#402313" stroke-opacity=".23" stroke-width="3"/></pattern>
+</defs>
+<rect width="1800" height="900" fill="url(#bg)"/>
+<rect x="1000" y="0" width="800" height="655" fill="#292b23"/>
+<rect x="1030" y="0" width="770" height="650" fill="#222820"/>
+<path d="M1030 0H1800V160H1030Z" fill="#1b211c"/>
+<g opacity=".9"><rect x="1110" y="85" width="22" height="105" rx="6" fill="#e7e4d8"/><rect x="1145" y="65" width="24" height="125" rx="6" fill="#d24e22"/><rect x="1182" y="92" width="23" height="98" rx="6" fill="#f0c75a"/><rect x="1220" y="70" width="24" height="120" rx="6" fill="#e9e4d8"/><rect x="1258" y="88" width="22" height="102" rx="6" fill="#376b9b"/><rect x="1293" y="78" width="25" height="112" rx="6" fill="#d6d0c1"/></g>
+<path d="M0 650 Q400 635 900 652 T1800 642V900H0Z" fill="url(#wood)"/>
+<rect y="650" width="1800" height="250" fill="url(#grain)" opacity=".8"/>
+<g filter="url(#shadow)">
+ <!-- premium paper bag -->
+ <path d="M1110 380 L1445 380 L1480 680 L1080 680Z" fill="url(#paper)"/>
+ <path d="M1170 380 Q1170 260 1255 260 Q1340 260 1340 380" fill="none" stroke="#d66a22" stroke-width="18"/>
+ <path d="M1110 590 L1260 680 L1480 680 L1445 380 L1350 380Z" fill="#f36b21"/>
+ <path d="M1110 380H1445L1480 680H1080Z" fill="none" stroke="#d4d0c9" stroke-width="4"/>
+ <text x="1190" y="520" font-family="Arial,sans-serif" font-size="42" font-weight="800" fill="#292929">LUCRO</text><text x="1200" y="555" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#292929">NA GRÁFICA</text>
+ <!-- notebook -->
+ <g transform="rotate(-7 1540 580)"><rect x="1480" y="370" width="230" height="320" rx="9" fill="#111"/><rect x="1495" y="385" width="200" height="290" rx="5" fill="#242424"/><path d="M1510 420H1680" stroke="#f36b21" stroke-width="9"/><text x="1520" y="540" font-family="Arial,sans-serif" font-size="30" font-weight="800" fill="#fff">LUCRO</text><text x="1520" y="575" font-family="Arial,sans-serif" font-size="14" fill="#f36b21">NA GRÁFICA</text><path d="M1500 635L1690 590" stroke="#f36b21" stroke-width="10"/></g>
+ <!-- mug -->
+ <ellipse cx="1390" cy="710" rx="70" ry="18" fill="#333" opacity=".5"/><rect x="1330" y="590" width="115" height="115" rx="17" fill="#f8f6f1"/><path d="M1445 615 Q1520 600 1500 665 Q1485 700 1445 680" fill="none" stroke="#e8e3da" stroke-width="22"/><text x="1343" y="650" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#292929">LUCRO</text>
+ <!-- business cards -->
+ <path d="M880 735 L1110 690 L1190 750 L960 800Z" fill="#f7f5ef"/><path d="M960 800L1190 750V770L960 822Z" fill="#d4d0c8"/><path d="M880 735L960 755V822L880 800Z" fill="#ece8df"/><text x="990" y="765" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#333">LUCRO</text>
+ <!-- printed menu -->
+ <g transform="rotate(-8 1320 790)"><rect x="1210" y="720" width="300" height="135" rx="4" fill="#1d1d1d"/><rect x="1225" y="735" width="270" height="105" fill="#f7f2e8"/><rect x="1225" y="735" width="270" height="30" fill="#f36b21"/><text x="1245" y="757" font-family="Arial,sans-serif" font-size="17" font-weight="800" fill="#fff">CARDÁPIO</text><path d="M1245 785H1460M1245 800H1430M1245 815H1450" stroke="#777" stroke-width="4"/></g>
+</g>
+<rect width="1800" height="900" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="8"/>
+</svg>
