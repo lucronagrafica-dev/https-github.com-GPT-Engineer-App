@@ -40,10 +40,6 @@ export default function App() {
     </header>
     <main>
       <section className="hero hero-fullbleed">
-        <div className="hero-desktop-banner">
-          <img src="/hero-lucro-fullwidth.webp" alt="Lucro na Gráfica: aprenda, produza e lucre mais, com produtos gráficos sobre uma bancada de madeira" />
-          <a className="hero-banner-cta" href="#arquivos" aria-label="Explore nossos arquivos"></a>
-        </div>
         <div className="container hero-inner hero-mobile-layout">
           <div className="hero-copy">
             <span className="section-kicker">SEJA BEM-VINDO À LUCRO NA GRÁFICA</span>
