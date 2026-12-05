@@ -185,3 +185,15 @@ section[id]{scroll-margin-top:100px}
   .hero-art-showcase picture{width:100%;max-width:440px;margin:0 auto}
   .hero-art-showcase img{width:100%;max-height:360px;object-fit:contain}
 }
+
+
+/* Hero desktop em largura total: banner completo com bancada de madeira */
+.hero-fullbleed{padding:0!important;background:#242424!important;border:0!important}
+.hero-desktop-banner{display:block;width:100%;position:relative;line-height:0;overflow:hidden}
+.hero-desktop-banner>img{display:block;width:100%;height:auto;max-width:none;object-fit:cover}
+.hero-banner-cta{position:absolute;left:4.7%;top:67.2%;width:29%;height:10.5%;display:block;cursor:pointer}
+.hero-mobile-layout{display:none!important}
+@media(max-width:650px){
+  .hero-desktop-banner{display:none}
+  .hero-fullbleed .hero-mobile-layout{display:flex!important}
+}
