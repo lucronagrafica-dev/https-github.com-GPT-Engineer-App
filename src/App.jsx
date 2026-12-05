@@ -51,12 +51,7 @@ export default function App() {
             <p>Um espaço para quem deseja começar no mercado gráfico ou aprimorar os resultados de uma gráfica que já está em funcionamento.</p>
             <a className="orange-button" href="#arquivos">EXPLORE NOSSOS ARQUIVOS <b>→</b></a>
           </div>
-          <div className="hero-art hero-art-showcase">
-            <picture>
-              <img src="/hero-produtos-lucro.webp" alt="Produtos gráficos personalizados da Lucro na Gráfica sobre uma bancada de madeira" />
-            </picture>
-          </div>
-        </div>
+          <div className="hero-art hero-art-showcase" aria-hidden="true"></div>       </div>
       </section>
 
       <section className="training-band" id="cursos">
