@@ -266,3 +266,11 @@ section[id]{scroll-margin-top:100px}
   background-position:center,bottom right!important;
  }
 }
+
+
+/* Corrige banner: remove a imagem .webp inexistente e mostra texto sobre o cenário de fundo */
+.hero-desktop-banner{display:none!important}
+.hero-fullbleed .hero-mobile-layout{display:grid!important}
+@media(max-width:650px){
+ .hero-fullbleed .hero-mobile-layout{display:flex!important}
+}
